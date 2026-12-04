@@ -35,7 +35,6 @@
     pass
     helix
     iperf
-    glow            # terminal markdown renderer (wraps prose-heavy tables)
     jq
     lazygit
     markdown-oxide
@@ -144,8 +143,7 @@
             hx "$selected_file"
           end
     '';
-      # Render a markdown file with full table borders (lines between rows),
-      # which glow can't do. Uses pandoc grid tables, paged through bat.
+      # Render a Markdown file with full table borders using Pandoc and bat.
       # Usage: mdt FILE [WIDTH]   (width defaults to terminal columns)
       mdt = ''
           set -l file $argv[1]
@@ -207,7 +205,6 @@
       yy = "yazi";
       hh = "hx";
       ee = "emacs -nw"; # terminal emacs, fresh isolated session each launch
-      md = "glow -p -w 120"; # render markdown in the terminal (paged), wrap at 120
       zz = "zi";
       curll = "curl -o /dev/null -w \"lookup:        %{time_namelookup}\nconnect:       %{time_connect}\nappconnect:    %{time_appconnect}\npretransfer:   %{time_pretransfer}\nredirect:      %{time_redirect}\nstarttransfer: %{time_starttransfer}\ntotal:         %{time_total}\n\"";
       paws = "awsp";
