@@ -40,6 +40,7 @@
     lazygit
     markdown-oxide
     marp-cli
+    inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default
     # marksman
     mergiraf
     mermaid-cli

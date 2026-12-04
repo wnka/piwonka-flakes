@@ -64,6 +64,27 @@
         "type": "github"
       }
     },
+    "mddog": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nixpkgs-26_05-darwin": "nixpkgs-26_05-darwin"
+      },
+      "locked": {
+        "lastModified": 1796399094,
+        "narHash": "sha256-1juyFoJcK4vKODlImgrXm7s9HvTGDQpPM8bg7+DU+TU=",
+        "owner": "qu8n",
+        "repo": "mddog",
+        "rev": "c3183dfb5937631c20c0d3349a8b2121ba7ab968",
+        "type": "github"
+      },
+      "original": {
+        "owner": "qu8n",
+        "repo": "mddog",
+        "type": "github"
+      }
+    },
     "naersk": {
       "inputs": {
         "fenix": "fenix",
@@ -103,10 +124,27 @@
         "type": "github"
       }
     },
+    "nixpkgs-26_05-darwin": {
+      "locked": {
+        "lastModified": 1795147381,
+        "narHash": "sha256-8Zhru7g6o6N01kCIHIPXwt8gSp982cPzph/rXPVfzXc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ca9c2429e2d01d6e75541ba92ef4e62faad696e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "darwin": "darwin",
         "home-manager": "home-manager",
+        "mddog": "mddog",
         "nixpkgs": "nixpkgs",
         "tuicr": "tuicr"
       }

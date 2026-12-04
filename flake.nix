@@ -21,6 +21,9 @@
 
     tuicr.url = "github:agavra/tuicr";
     tuicr.inputs.nixpkgs.follows = "nixpkgs";
+
+    mddog.url = "github:qu8n/mddog";
+    mddog.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { self, nixpkgs, home-manager, darwin, ... }@inputs:
@@ -142,7 +145,10 @@
           inherit system overlays;
         };
         # makes all inputs available in imported files
-        extraSpecialArgs = { inherit inputs; };
+        extraSpecialArgs = {
+          inherit inputs;
+          configName = "ec2";
+        };
         modules = [
           ./modules/home-manager
           ./modules/home-manager/linux-home
