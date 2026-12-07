@@ -19,9 +19,6 @@
     darwin.url = "github:lnl7/nix-darwin";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    tuicr.url = "github:agavra/tuicr";
-    tuicr.inputs.nixpkgs.follows = "nixpkgs";
-
     mddog.url = "github:qu8n/mddog";
     mddog.inputs.nixpkgs.follows = "nixpkgs";
   };

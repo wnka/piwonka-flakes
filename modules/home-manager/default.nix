@@ -53,7 +53,7 @@
     ripgrep
     ssm-session-manager-plugin
     television
-    inputs.tuicr.packages.${pkgs.stdenv.hostPlatform.system}.default
+    tuicr
     # time
     xan
     xh
