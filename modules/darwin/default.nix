@@ -89,6 +89,7 @@
     onActivation.upgrade = true;
     casks = [
       "1password"
+      "1password-cli"
       "claude"
       "domzilla-caffeine"
       "firefox"
