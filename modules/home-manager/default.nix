@@ -61,7 +61,7 @@
     yazi
     zellij
     zstd
-  ];
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.uv ];
   home.sessionVariables = {
     PAGER = "bat --style=plain";
     EDITOR = "hx";
@@ -88,6 +88,46 @@
     run cp -f ${./files/herdr/config.toml} "$HOME/.config/herdr/config.toml"
     run chmod u+w "$HOME/.config/herdr/config.toml"
   '';
+
+  # Keep licensed fonts in the user's home, outside the Nix store. Check
+  # before launching uv so normal switches need no downloads.
+  home.activation.herdrFont = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
+    (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      (
+        fonts="''${HERDR_APP_HOME:-$HOME/.config/herdr-app}/fonts"
+        for style in Regular Bold Oblique BoldOblique; do
+          if [ ! -s "$fonts/BerkeleyMonoGraph-$style.otf" ]; then
+            for face in Regular Bold Oblique Bold-Oblique; do
+              if [ ! -s "$HOME/Library/Fonts/BerkeleyMono-$face.otf" ]; then
+                echo "Skipping Herdr font patch: missing BerkeleyMono-$face.otf in ~/Library/Fonts" >&2
+                exit 0
+              fi
+            done
+            # The patcher uses macOS curl, absent from activation's limited PATH.
+            PATH="$PATH:/usr/bin" run ${pkgs.uv}/bin/uv run \
+              --python ${pkgs.python3}/bin/python3 --script ${../../patch-herdr-font.py} \
+              || echo "Herdr font patch failed. Will retry on the next activation." >&2
+            break
+          fi
+        done
+      )
+    '');
+
+  # Herdr Desktop edits these files live. Only refresh the tracked preferences,
+  # keeping the app's shipped layouts, mods and session state writable and local.
+  home.activation.herdrDesktop = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
+    (lib.hm.dag.entryAfter [ "herdrFont" ] ''
+      (
+        src=${./files/herdr-app}
+        dest="''${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
+        run mkdir -p "$dest/layouts"
+        for file in settings.json keys.json layouts/main-copy.json; do
+          if ! ${pkgs.diffutils}/bin/cmp -s "$src/$file" "$dest/$file"; then
+            run ${pkgs.coreutils}/bin/install -m 600 "$src/$file" "$dest/$file"
+          fi
+        done
+      )
+    '');
 
   # Emacs: symlink ONLY the static config files, not the whole directory.
   # ~/.config/emacs must stay a writable real directory because Emacs writes

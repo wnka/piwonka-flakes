@@ -99,6 +99,7 @@
       "font-cascadia-code-nf"
       "ghostty"
       "gram"
+      "herdr-app"
       "keyboardcleantool"
       "moonlight"
       "obsidian"

@@ -77,15 +77,37 @@ nix build .#darwinConfigurations.mac-work.system
 sudo ./result/sw/bin/darwin-rebuild switch --flake .#mac-work
 ```
 
-#### Detailed lazygit graphs in Herdr Desktop
+#### Herdr Desktop
 
-On a new Mac, install Herdr Desktop and your licensed Berkeley Mono OTF files.
-[patch-herdr-font.py](./patch-herdr-font.py) looks in `~/Library/Fonts` for
-`BerkeleyMono-Regular.otf`, `BerkeleyMono-Bold.otf`, `BerkeleyMono-Oblique.otf`,
-and `BerkeleyMono-Bold-Oblique.otf`. Run it from the repo as your normal user.
+Both Mac configurations install Herdr Desktop (the `herdr-app` Homebrew cask)
+alongside the `herdr` CLI and provide `uv` through Home Manager.
+Each activation restores writable copies of [the desktop settings, keybindings,
+and main-copy layout](modules/home-manager/files/herdr-app) in `~/.config/herdr-app`.
+To keep UI changes, save them **before the next switch** and review the diff.
 
 ```bash
-brew install uv  # if needed
+./save-herdr-config.sh --desktop
+git diff -- modules/home-manager/files/herdr-app
+```
+
+Without `--desktop`, the script still saves the CLI's `config.toml`.
+Sessions, window state, bundled layouts and mods stay local. Install the
+Gitview mod separately to use its panel in `main-copy` and its Cmd-G and
+Cmd-Shift-G shortcuts.
+
+##### Detailed lazygit graphs
+
+On a new Mac, install your licensed Berkeley Mono OTF files in `~/Library/Fonts` before
+switching, or switch again after installing them. The required files are
+`BerkeleyMono-Regular.otf`, `BerkeleyMono-Bold.otf`, `BerkeleyMono-Oblique.otf`,
+and `BerkeleyMono-Bold-Oblique.otf`.
+
+Home Manager runs [patch-herdr-font.py](./patch-herdr-font.py) when any of
+the four patched styles is missing or empty and all originals are available.
+Once installed, subsequent switches skip the font patch.
+To rebuild after updating Berkeley Mono, run this from the repo as your normal user.
+
+```bash
 ./patch-herdr-font.py
 ```
 
@@ -97,8 +119,7 @@ in Herdr Desktop's `settings.json`. The original fonts and Ghostty stay unchange
 
 Open Herdr Desktop and run `lg log` to check for connected circles in the
 commit graph. Restart Herdr if it was already open and still shows question marks.
-Rerun the script after updating Berkeley Mono. Keep the licensed fonts and
-generated copies out of Git.
+Keep the licensed fonts and generated copies out of Git.
 
 ### Linux (Home Manager)
 
