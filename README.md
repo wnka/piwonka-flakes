@@ -77,6 +77,29 @@ nix build .#darwinConfigurations.mac-work.system
 sudo ./result/sw/bin/darwin-rebuild switch --flake .#mac-work
 ```
 
+#### Detailed lazygit graphs in Herdr Desktop
+
+On a new Mac, install Herdr Desktop and your licensed Berkeley Mono OTF files.
+[patch-herdr-font.py](./patch-herdr-font.py) looks in `~/Library/Fonts` for
+`BerkeleyMono-Regular.otf`, `BerkeleyMono-Bold.otf`, `BerkeleyMono-Oblique.otf`,
+and `BerkeleyMono-Bold-Oblique.otf`. Run it from the repo as your normal user.
+
+```bash
+brew install uv  # if needed
+./patch-herdr-font.py
+```
+
+If the originals are elsewhere, run `./patch-herdr-font.py "/path/to/OTF"`.
+The script downloads and verifies [Flog Symbols](https://github.com/rbong/flog-symbols),
+adds lazygit's 62 graph symbols to copies of all four styles, and installs
+**Berkeley Mono Graph** in `~/.config/herdr-app/fonts/`. It selects that family
+in Herdr Desktop's `settings.json`. The original fonts and Ghostty stay unchanged.
+
+Open Herdr Desktop and run `lg log` to check for connected circles in the
+commit graph. Restart Herdr if it was already open and still shows question marks.
+Rerun the script after updating Berkeley Mono. Keep the licensed fonts and
+generated copies out of Git.
+
 ### Linux (Home Manager)
 
 Build and activate a home-manager configuration:
