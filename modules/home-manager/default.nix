@@ -120,8 +120,8 @@
       (
         src=${./files/herdr-app}
         dest="''${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
-        run mkdir -p "$dest/layouts"
-        for file in settings.json keys.json layouts/main-copy.json; do
+        run mkdir -p "$dest/layouts" "$dest/themes"
+        for file in themes/tokyonight-moon.json themes/catppuccin-latte.json settings.json keys.json layouts/main-copy.json; do
           if ! ${pkgs.diffutils}/bin/cmp -s "$src/$file" "$dest/$file"; then
             run ${pkgs.coreutils}/bin/install -m 600 "$src/$file" "$dest/$file"
           fi

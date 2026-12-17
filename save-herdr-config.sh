@@ -7,10 +7,11 @@ repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [[ ${1:-} == --desktop ]]; then
   src="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
   dst="$repo_dir/modules/home-manager/files/herdr-app"
-  for file in settings.json keys.json layouts/main-copy.json; do
+  files=(settings.json keys.json layouts/main-copy.json themes/tokyonight-moon.json themes/catppuccin-latte.json)
+  for file in "${files[@]}"; do
     jq -e 'type == "object"' "$src/$file" >/dev/null
   done
-  for file in settings.json keys.json layouts/main-copy.json; do
+  for file in "${files[@]}"; do
     cp "$src/$file" "$dst/$file"
   done
   echo "Saved Herdr Desktop preferences. Review with git diff -- $dst"

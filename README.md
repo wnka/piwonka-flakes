@@ -82,7 +82,9 @@ sudo ./result/sw/bin/darwin-rebuild switch --flake .#mac-work
 Both Mac configurations install Herdr Desktop (the `herdr-app` Homebrew cask)
 alongside the `herdr` CLI and provide `uv` through Home Manager.
 Each activation restores writable copies of [the desktop settings, keybindings,
-and main-copy layout](modules/home-manager/files/herdr-app) in `~/.config/herdr-app`.
+themes, and main-copy layout](modules/home-manager/files/herdr-app) in `~/.config/herdr-app`.
+Herdr follows macOS appearance with copies of Ghostty's TokyoNight Moon (dark)
+and Catppuccin Latte (light) palettes and the same red selection background.
 To keep UI changes, save them **before the next switch** and review the diff.
 
 ```bash
