@@ -99,8 +99,20 @@ Cmd-Shift-G shortcuts.
 
 ##### Detailed lazygit graphs
 
-On a new Mac, install your licensed Berkeley Mono OTF files in `~/Library/Fonts` before
-switching, or switch again after installing them. The required files are
+Both Mac configurations install 1Password and its CLI. On a new Mac, run the
+Darwin switch above, sign in to 1Password, and enable **Settings → Developer →
+Integrate with 1Password CLI**. Switch again and approve the request if prompted.
+
+When an original is missing or empty, Home Manager uses [berkeley-mono.py](./berkeley-mono.py)
+to retrieve the **Berkeley Mono OTF** Document once per activation. It reads the
+ZIP in memory and restores only missing or empty files into `~/Library/Fonts`.
+If the CLI or document is unavailable, activation continues and retries on
+the next switch. With all four files present, activation skips 1Password.
+
+To create the Document **once** from a Mac with the licensed originals, run
+`python3 berkeley-mono.py --save` as your normal user. This creates a new
+Document in your account's default personal vault. Avoid duplicate titles.
+The four files in `~/Library/Fonts` are
 `BerkeleyMono-Regular.otf`, `BerkeleyMono-Bold.otf`, `BerkeleyMono-Oblique.otf`,
 and `BerkeleyMono-Bold-Oblique.otf`.
 
