@@ -103,33 +103,35 @@ Both Mac configurations install 1Password and its CLI. On a new Mac, run the
 Darwin switch above, sign in to 1Password, and enable **Settings → Developer →
 Integrate with 1Password CLI**. Switch again and approve the request if prompted.
 
-When an original is missing or empty, Home Manager uses [berkeley-mono.py](./berkeley-mono.py)
-to retrieve the **Berkeley Mono OTF** Document once per activation. It reads the
-ZIP in memory and restores only missing or empty files into `~/Library/Fonts`.
-If the CLI or document is unavailable, activation continues and retries on
-the next switch. With all four files present, activation skips 1Password.
+[berkeley-mono.py](./berkeley-mono.py) restores missing or empty files from
+one **Berkeley Mono OTF** Document in 1Password. The ZIP contains two folders.
 
-To create the Document **once** from a Mac with the licensed originals, run
-`python3 berkeley-mono.py --save` as your normal user. This creates a new
-Document in your account's default personal vault. Avoid duplicate titles.
-The four files in `~/Library/Fonts` are
-`BerkeleyMono-Regular.otf`, `BerkeleyMono-Bold.otf`, `BerkeleyMono-Oblique.otf`,
-and `BerkeleyMono-Bold-Oblique.otf`.
+- `original/` holds four Berkeley Mono OTFs for `~/Library/Fonts/`.
+- `patched/` holds four Berkeley Mono Graph OTFs and the Flog Symbols license
+  for `~/.config/herdr-app/fonts/`.
 
-Home Manager runs [patch-herdr-font.py](./patch-herdr-font.py) when any of
-the four patched styles is missing or empty and all originals are available.
-Once installed, subsequent switches skip the font patch.
-To rebuild after updating Berkeley Mono, run this from the repo as your normal user.
+Activation skips 1Password when everything is present. Otherwise it retrieves
+the ZIP once, validates it in memory, and leaves existing nonempty files alone.
+If the vault is unavailable, switch again after unlocking it. Activation never
+builds fonts or downloads Flog Symbols.
+
+To migrate the original four-file Document from a Mac with both families
+installed, run `python3 berkeley-mono.py --update`. This checks the originals,
+replaces the ZIP in the existing Document, and verifies the uploaded contents.
+Use `--save` only to create a Document in a new vault.
+
+For a future font upgrade, install the new originals in `~/Library/Fonts/`,
+then rebuild and upload the bundle manually.
 
 ```bash
 ./patch-herdr-font.py
+python3 berkeley-mono.py --update
 ```
 
-If the originals are elsewhere, run `./patch-herdr-font.py "/path/to/OTF"`.
-The script downloads and verifies [Flog Symbols](https://github.com/rbong/flog-symbols),
-adds lazygit's 62 graph symbols to copies of all four styles, and installs
-**Berkeley Mono Graph** in `~/.config/herdr-app/fonts/`. It selects that family
-in Herdr Desktop's `settings.json`. The original fonts and Ghostty stay unchanged.
+The [patcher](./patch-herdr-font.py) downloads and verifies
+[Flog Symbols](https://github.com/rbong/flog-symbols) and adds 62 graph glyphs
+to copies of the originals. Other Macs keep their installed versions until
+you move the old files aside and switch again.
 
 Open Herdr Desktop and run `lg log` to check for connected circles in the
 commit graph. Restart Herdr if it was already open and still shows question marks.

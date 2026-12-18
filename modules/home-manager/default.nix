@@ -89,27 +89,12 @@
     run chmod u+w "$HOME/.config/herdr/config.toml"
   '';
 
-  # Keep licensed fonts in the user's home, outside the Nix store. Check
-  # before launching uv so normal switches need no downloads.
+  # Both font families stay outside Git and the Nix store. Only missing
+  # files require a 1Password request, and a locked vault can wait until next switch.
   home.activation.herdrFont = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
     (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      (
-        # Home Manager's activation PATH omits Homebrew op and macOS curl.
-        export PATH="$PATH:/opt/homebrew/bin:/usr/bin"
-        run ${pkgs.python3}/bin/python3 ${../../berkeley-mono.py} || {
-          echo "Skipping Herdr font setup. Sign in to 1Password, enable CLI integration and switch again." >&2
-          exit 0
-        }
-        fonts="''${HERDR_APP_HOME:-$HOME/.config/herdr-app}/fonts"
-        for style in Regular Bold Oblique BoldOblique; do
-          if [ ! -s "$fonts/BerkeleyMonoGraph-$style.otf" ]; then
-            run ${pkgs.uv}/bin/uv run \
-              --python ${pkgs.python3}/bin/python3 --script ${../../patch-herdr-font.py} \
-              || echo "Herdr font patch failed. Will retry on the next activation." >&2
-            break
-          fi
-        done
-      )
+      PATH="$PATH:/opt/homebrew/bin" run ${pkgs.python3}/bin/python3 ${../../berkeley-mono.py} \
+        || echo "Berkeley Mono restore skipped. Check 1Password and switch again." >&2
     '');
 
   # Herdr Desktop edits these files live. Only refresh the tracked preferences,
