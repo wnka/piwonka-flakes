@@ -175,6 +175,18 @@
       atuin init fish | sed "s/-k up/up/g; s/&>\/dev\/null &/\&>\/dev\/null/; /disown/d" | source
     '';
     functions = {
+      # Copy stdin to the local (Mac) clipboard via the OSC 52 escape sequence.
+      # Works over SSH through zellij + Ghostty without any local daemon.
+      # NB: stdin is piped straight through base64 — wrapping it in a fish
+      # command substitution (printf ... (base64)) sends an empty payload,
+      # because a substitution does not inherit the function's stdin.
+      pbcopy = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        body = ''
+          printf '\033]52;c;'
+          base64 | tr -d '\n'
+          printf '\007'
+        '';
+      };
       hhf = ''
           # Using fd + a pipe since that will honor .gitignore
           set -l selected_file (fd --type f --strip-cwd-prefix | fzf --height=50% --border=bold)
@@ -223,6 +235,7 @@
       }
     ];
     shellAliases = {
+      pwdd = "pwd | pbcopy";
       ls = "eza --group-directories-first --color-scale all --icons=auto";
       ll = "eza -l --git --hyperlink --header --icons=auto --smart-group --time-style=relative --group-directories-first";
       catp = "bat";
