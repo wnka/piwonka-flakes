@@ -19,12 +19,10 @@
     btop
     # curl # this was messing up internal websites on my work laptop
     delta
-    devenv
     difftastic
     dust
     dysk
     entr
-    eternal-terminal
     eza
     fd
     fx

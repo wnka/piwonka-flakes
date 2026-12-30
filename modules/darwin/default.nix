@@ -98,7 +98,6 @@
       "font-fira-code-nerd-font"
       "font-zed-mono-nerd-font"
       "font-cascadia-code-nf"
-      "ghostty"
       "gram"
       "herdr-app"
       "keyboardcleantool"
@@ -106,10 +105,8 @@
       "obsidian"
       "raycast"
       "rectangle"
-      "roon"
       "transmit"
       "syncthing-app"
-      "visual-studio-code"
     ];
     brews = [
       "blueutil"
@@ -122,7 +119,6 @@
     masApps = {
       "1Password for Safari" = 1569813296;
       "Cog" = 1630499622;
-      "Infuse" = 1136220934;
       "PCalc" = 403504866;
       "Punktfunk" = 6779991756;
       "Spark Mail" = 6445813049;
