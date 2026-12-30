@@ -101,7 +101,6 @@
       "gram"
       "herdr-app"
       "keyboardcleantool"
-      "moonlight"
       "obsidian"
       "raycast"
       "rectangle"
